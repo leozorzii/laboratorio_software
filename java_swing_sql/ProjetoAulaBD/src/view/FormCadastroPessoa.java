@@ -8,14 +8,14 @@ package view;
  *
  * @author leo zorzi
  */
-public class FormularioAluno extends javax.swing.JFrame {
+public class FormCadastroPessoa extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioAluno.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormCadastroPessoa.class.getName());
 
     /**
-     * Creates new form FormularioAluno
+     * Creates new form FormCadastroPessoa
      */
-    public FormularioAluno() {
+    public FormCadastroPessoa() {
         initComponents();
     }
 
@@ -66,7 +66,7 @@ public class FormularioAluno extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormularioAluno().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormCadastroPessoa().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

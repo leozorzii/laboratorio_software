@@ -9,6 +9,15 @@ package Beans;
  * @author leo zorzi
  */
 public class Professor {
+    private int id;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
     private String nome;
     private int idade;
     private String disciplina;

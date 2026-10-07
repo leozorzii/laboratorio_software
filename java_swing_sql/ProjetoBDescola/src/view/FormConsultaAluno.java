@@ -4,32 +4,31 @@
  */
 package view;
 
-import Beans.Pessoa;
-import DAO.PessoaDAO;
+import Beans.Aluno;
+import DAO.AlunoDAO;
 import javax.swing.JOptionPane;
 
 /**
  *
- * @author laboratorio
+ * @author leo zorzi
  */
-public class FormularioPessoa extends javax.swing.JFrame {
+public class FormConsultaAluno extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioPessoa.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormConsultaAluno.class.getName());
 
     /**
-     * Creates new form FormularioPessoa
+     * Creates new form FormConsultaAluno
      */
-    public FormularioPessoa() {
+    public FormConsultaAluno() {
         initComponents();
     }
     public void limparFormulario(){
         txt_id2.setText("");
         txt_id.setText("");
         txt_nome.setText("");
-        btn_grp_sexo.clearSelection();
-        cmb_idioma.setSelectedIndex(0);
+        txt_idade.setText("");
+        cmb_curso.setSelectedIndex(0);
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -39,117 +38,85 @@ public class FormularioPessoa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        btn_grp_sexo = new javax.swing.ButtonGroup();
+        bnt_atualizar = new javax.swing.JButton();
+        btn_excluir = new javax.swing.JButton();
         lbl_nome = new javax.swing.JLabel();
-        lbl_sexo = new javax.swing.JLabel();
-        lbl_idioma = new javax.swing.JLabel();
+        lbl_curso = new javax.swing.JLabel();
+        cmb_curso = new javax.swing.JComboBox<>();
         txt_nome = new javax.swing.JTextField();
         lbl_id = new javax.swing.JLabel();
         txt_id = new javax.swing.JTextField();
         lbl_id2 = new javax.swing.JLabel();
         txt_id2 = new javax.swing.JTextField();
         btn_consultar = new javax.swing.JButton();
-        bnt_atualizar = new javax.swing.JButton();
-        btn_excluir = new javax.swing.JButton();
-        rdo_masculino = new javax.swing.JRadioButton();
-        rdo_feminino = new javax.swing.JRadioButton();
-        cmb_idioma = new javax.swing.JComboBox<>();
+        lbl_idade = new javax.swing.JLabel();
+        txt_idade = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        bnt_atualizar.setText("Atualizar");
+        bnt_atualizar.addActionListener(this::bnt_atualizarActionPerformed);
+
+        btn_excluir.setText("Excluir");
+        btn_excluir.addActionListener(this::btn_excluirActionPerformed);
+
         lbl_nome.setText("nome");
 
-        lbl_sexo.setText("sexo");
+        lbl_curso.setText("Curso");
 
-        lbl_idioma.setText("idioma");
+        cmb_curso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Sistemas de Informação", "Ciência da Computação" }));
+        cmb_curso.addActionListener(this::cmb_cursoActionPerformed);
 
         lbl_id.setText("ID");
 
-        txt_id.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_idActionPerformed(evt);
-            }
-        });
+        txt_id.addActionListener(this::txt_idActionPerformed);
 
         lbl_id2.setText("ID");
 
         txt_id2.setEnabled(false);
-        txt_id2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_id2ActionPerformed(evt);
-            }
-        });
+        txt_id2.addActionListener(this::txt_id2ActionPerformed);
 
         btn_consultar.setText("Consultar");
-        btn_consultar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btn_consultarActionPerformed(evt);
-            }
-        });
+        btn_consultar.addActionListener(this::btn_consultarActionPerformed);
 
-        bnt_atualizar.setText("Atualizar");
-        bnt_atualizar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                bnt_atualizarActionPerformed(evt);
-            }
-        });
-
-        btn_excluir.setText("Excluir");
-        btn_excluir.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btn_excluirActionPerformed(evt);
-            }
-        });
-
-        rdo_masculino.setText("Masculino");
-
-        rdo_feminino.setText("Feminino");
-
-        cmb_idioma.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Português", "Inglês", "Alemão", "Francês", "Turco" }));
-        cmb_idioma.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmb_idiomaActionPerformed(evt);
-            }
-        });
+        lbl_idade.setText("idade");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(44, Short.MAX_VALUE)
-                .addComponent(lbl_sexo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(rdo_masculino)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(rdo_feminino)
-                .addGap(186, 186, 186))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(lbl_idioma)
+                        .addComponent(lbl_curso)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmb_idioma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cmb_curso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(88, 88, 88)
                         .addComponent(bnt_atualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(35, 35, 35)
                         .addComponent(btn_excluir, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(lbl_id2)
-                                .addComponent(lbl_id))
-                            .addComponent(lbl_nome))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txt_nome, javax.swing.GroupLayout.DEFAULT_SIZE, 114, Short.MAX_VALUE)
-                            .addComponent(txt_id)
-                            .addComponent(txt_id2))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lbl_idade)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txt_idade))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(lbl_id2)
+                                        .addComponent(lbl_id))
+                                    .addComponent(lbl_nome))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txt_nome, javax.swing.GroupLayout.DEFAULT_SIZE, 114, Short.MAX_VALUE)
+                                    .addComponent(txt_id)
+                                    .addComponent(txt_id2))))
                         .addGap(47, 47, 47)
                         .addComponent(btn_consultar, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 35, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -171,16 +138,15 @@ public class FormularioPessoa extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lbl_nome)
                     .addComponent(txt_nome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbl_sexo)
-                    .addComponent(rdo_masculino)
-                    .addComponent(rdo_feminino))
-                .addGap(18, 18, 18)
+                    .addComponent(lbl_idade)
+                    .addComponent(txt_idade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lbl_idioma)
-                    .addComponent(cmb_idioma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                    .addComponent(lbl_curso)
+                    .addComponent(cmb_curso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(bnt_atualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_excluir, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -190,66 +156,56 @@ public class FormularioPessoa extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txt_id2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_id2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_id2ActionPerformed
-
-    private void btn_consultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_consultarActionPerformed
-        int idPessoa = Integer.parseInt(txt_id.getText());
-        PessoaDAO pDAO = new PessoaDAO();
-        
-        Pessoa p = pDAO.getPessoa(idPessoa);
-        if(p == null){
-            limparFormulario();
-            JOptionPane.showMessageDialog(this, "Pessoa nao encontrada");
-        }
-        else{
-            txt_id2.setText(p.getId()+"");
-            txt_nome.setText(p.getNome());
-            if(p.getSexo().equals("M")){
-            rdo_masculino.setSelected(true);
-            }else{
-                rdo_feminino.setSelected(true);
-            }
-            cmb_idioma.setSelectedItem(p.getIdioma());
-        }
-    }//GEN-LAST:event_btn_consultarActionPerformed
-
-    private void txt_idActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_idActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_idActionPerformed
-
     private void bnt_atualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bnt_atualizarActionPerformed
-        String sexo = null;
-        if(rdo_masculino.isSelected()){
-        sexo = "M";
-        }else if(rdo_feminino.isSelected()){
-            sexo = "F";
-        }
-        
-        Pessoa p = new Pessoa();
-        p.setId(Integer.parseInt(txt_id2.getText()));
-        p.setNome(txt_nome.getText());
-        p.setSexo(sexo);
-        p.setIdioma(cmb_idioma.getSelectedItem().toString());
-        
-        PessoaDAO pDAO = new PessoaDAO();
-        pDAO.editar(p);
+
+        Aluno a = new Aluno();
+        a.setId(Integer.parseInt(txt_id2.getText()));
+        a.setNome(txt_nome.getText());
+        a.setIdade(Integer.parseInt(txt_idade.getText()));
+        a.setCurso(cmb_curso.getSelectedItem().toString());
+
+        AlunoDAO aDAO = new AlunoDAO();
+        aDAO.editar(a);
         limparFormulario();
     }//GEN-LAST:event_bnt_atualizarActionPerformed
 
     private void btn_excluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_excluirActionPerformed
         int resposta = JOptionPane.showConfirmDialog(null, "Deseja Realmente excluir esse registro?", "Excluão", JOptionPane.YES_NO_OPTION);
         if(resposta == JOptionPane.YES_OPTION){
-            PessoaDAO pDAO = new PessoaDAO();
-            pDAO.excluir(Integer.parseInt(txt_id2.getText()));
+            AlunoDAO aDAO = new AlunoDAO();
+            aDAO.excluir(Integer.parseInt(txt_id2.getText()));
             limparFormulario();
         }
     }//GEN-LAST:event_btn_excluirActionPerformed
 
-    private void cmb_idiomaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmb_idiomaActionPerformed
+    private void cmb_cursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmb_cursoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_cmb_idiomaActionPerformed
+    }//GEN-LAST:event_cmb_cursoActionPerformed
+
+    private void txt_idActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_idActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txt_idActionPerformed
+
+    private void txt_id2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_id2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txt_id2ActionPerformed
+
+    private void btn_consultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_consultarActionPerformed
+        int idAluno = Integer.parseInt(txt_id.getText());
+        AlunoDAO aDAO = new AlunoDAO();
+
+        Aluno a = aDAO.getAluno(idAluno);
+        if(a == null){
+            limparFormulario();
+            JOptionPane.showMessageDialog(this, "Aluno nao encontrada");
+        }
+        else{
+            txt_id2.setText(a.getId()+"");
+            txt_nome.setText(a.getNome());
+            txt_idade.setText(String.valueOf(a.getIdade()));
+            cmb_curso.setSelectedItem(a.getCurso());
+        }
+    }//GEN-LAST:event_btn_consultarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -273,24 +229,22 @@ public class FormularioPessoa extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormularioPessoa().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormConsultaAluno().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bnt_atualizar;
     private javax.swing.JButton btn_consultar;
     private javax.swing.JButton btn_excluir;
-    private javax.swing.ButtonGroup btn_grp_sexo;
-    private javax.swing.JComboBox<String> cmb_idioma;
+    private javax.swing.JComboBox<String> cmb_curso;
+    private javax.swing.JLabel lbl_curso;
     private javax.swing.JLabel lbl_id;
     private javax.swing.JLabel lbl_id2;
-    private javax.swing.JLabel lbl_idioma;
+    private javax.swing.JLabel lbl_idade;
     private javax.swing.JLabel lbl_nome;
-    private javax.swing.JLabel lbl_sexo;
-    private javax.swing.JRadioButton rdo_feminino;
-    private javax.swing.JRadioButton rdo_masculino;
     private javax.swing.JTextField txt_id;
     private javax.swing.JTextField txt_id2;
+    private javax.swing.JTextField txt_idade;
     private javax.swing.JTextField txt_nome;
     // End of variables declaration//GEN-END:variables
 }

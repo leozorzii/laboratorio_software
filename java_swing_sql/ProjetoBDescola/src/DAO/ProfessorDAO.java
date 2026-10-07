@@ -31,5 +31,48 @@ public class ProfessorDAO {
             System.out.println("Erro ao inserir Professor" + e.getMessage());
         }
     }
+     public Professor getProfessor(int id){
+        String sql = "SELECT * FROM professor WHERE id = ?";
+        try{
+            PreparedStatement stmt = conn.prepareStatement(sql, ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            Professor prof = new Professor();
+            
+            rs.first();
+            prof.setId(id);
+            prof.setNome(rs.getString("nome"));
+            prof.setIdade(rs.getInt("idade"));
+            prof.setDisciplina(rs.getString("disciplina"));
+            return prof;
+        }catch(SQLException ex){
+            System.out.println("Erro ao consultar professor: " + ex.getMessage());
+            return null;
+        }
+    }
+    public void editar(Professor prof){
+        try{
+            String sql = "UPDATE pessoa set nome=?, idade=?, disciplina=? WHERE id=?";
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setString(1, prof.getNome());
+            stmt.setInt(2, prof.getIdade());
+            stmt.setString(3, prof.getDisciplina());
+            stmt.setInt(4, prof.getId());
+            stmt.execute();
+        }catch(SQLException ex){
+            System.out.println("Erro ao atualizar professor" +ex.getMessage());
+        }
+    }
+    public void excluir(int id){
+        try{
+            String sql = "DELETE FROM professor WHERE id=?";
+            
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            stmt.setInt(1, id);
+            stmt.execute();
+        }catch(SQLException ex){
+            System.out.println("Erro ao excluir professor" +ex.getMessage());
+        }
+    }
     
 }
