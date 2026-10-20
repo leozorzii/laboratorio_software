@@ -5,6 +5,8 @@
 package DAO;
 import Beans.Pessoa;
 import conexao.Conexao;
+import java.util.ArrayList;
+import java.util.List;
 import java.sql.*;
 
 /**
@@ -48,7 +50,26 @@ public class PessoaDAO {
         }catch(SQLException ex){
             System.out.println("Erro ao consultar pessoa: " + ex.getMessage());
             return null;
+        } 
+    }
+    public List<Pessoa> getPessoas(){
+        String sql = "SELECT * FROM pessoa";
+        List<Pessoa> lista = new ArrayList<>();
+        try{
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                Pessoa a = new Pessoa();
+                a.setId(rs.getInt("id"));
+                a.setNome(rs.getString("nome"));
+                a.setSexo(rs.getString("sexo"));
+                a.setIdioma(rs.getString("idioma"));
+                lista.add(a);
+            }
+        }catch(SQLException ex){
+            System.out.println("Erro ao listar pessoas: " + ex.getMessage());
         }
+        return lista;
     }
     public void editar(Pessoa pessoa){
         try{

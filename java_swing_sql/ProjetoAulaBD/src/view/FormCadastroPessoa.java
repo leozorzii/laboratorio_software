@@ -4,6 +4,9 @@
  */
 package view;
 
+import Beans.Pessoa;
+import DAO.PessoaDAO;
+
 /**
  *
  * @author leo zorzi
@@ -18,6 +21,27 @@ public class FormCadastroPessoa extends javax.swing.JFrame {
     public FormCadastroPessoa() {
         initComponents();
     }
+     public void limparFormulario(){
+        txt_nome.setText("");
+        btn_grp_sexo.clearSelection();
+        cmb_idioma.setSelectedIndex(0);
+    }
+   public void atualizarTabela() {
+    javax.swing.table.DefaultTableModel tabela_pessoas = (javax.swing.table.DefaultTableModel) tbl_pessoas.getModel();
+
+    tabela_pessoas.setNumRows(0);
+    
+    DAO.PessoaDAO pDAO = new DAO.PessoaDAO();
+    
+    for (Beans.Pessoa p : pDAO.getPessoas()) {
+        tabela_pessoas.addRow(new Object[]{
+            p.getNome(),
+            p.getSexo(),
+            p.getIdioma()
+        });
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,21 +52,147 @@ public class FormCadastroPessoa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btn_grp_sexo = new javax.swing.ButtonGroup();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tbl_pessoas = new javax.swing.JTable();
+        btn_cadastrar = new javax.swing.JButton();
+        lbl_titulo = new javax.swing.JLabel();
+        lbl_nome = new javax.swing.JLabel();
+        lbl_sexo = new javax.swing.JLabel();
+        lbl_idioma = new javax.swing.JLabel();
+        cmb_idioma = new javax.swing.JComboBox<>();
+        txt_nome = new javax.swing.JTextField();
+        rdo_masculino = new javax.swing.JRadioButton();
+        rdo_feminino = new javax.swing.JRadioButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        tbl_pessoas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "nome", "sexo", "idioma"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tbl_pessoas);
+
+        btn_cadastrar.setText("Cadastrar");
+        btn_cadastrar.addActionListener(this::btn_cadastrarActionPerformed);
+
+        lbl_titulo.setForeground(new java.awt.Color(153, 102, 255));
+        lbl_titulo.setText("Formulario de Pessoas");
+
+        lbl_nome.setText("Nome");
+
+        lbl_sexo.setText("sexo");
+
+        lbl_idioma.setText("Idioma");
+
+        cmb_idioma.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Francês", "Português", "Alemão", "Turco", "Inglês", " ", " ", " ", " " }));
+
+        txt_nome.addActionListener(this::txt_nomeActionPerformed);
+
+        rdo_masculino.setText("Masculino");
+
+        rdo_feminino.setText("Feminino");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(16, 16, 16)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(lbl_idioma)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addComponent(cmb_idioma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(lbl_nome)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(txt_nome, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(lbl_sexo)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(rdo_masculino)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(rdo_feminino)))
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                                    .addComponent(btn_cadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(30, 30, 30)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(149, 149, 149)
+                        .addComponent(lbl_titulo)))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lbl_nome)
+                            .addComponent(txt_nome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lbl_sexo)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(rdo_masculino)
+                                .addComponent(rdo_feminino))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(lbl_titulo)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                        .addComponent(btn_cadastrar, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lbl_idioma)
+                    .addComponent(cmb_idioma, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txt_nomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_nomeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txt_nomeActionPerformed
+
+    private void btn_cadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cadastrarActionPerformed
+       String sexo = null;
+        if(rdo_masculino.isSelected()){
+           sexo = "M";
+       }else if(rdo_feminino.isSelected()){
+           sexo = "F";
+       }
+       Pessoa p = new Pessoa();
+       p.setNome(txt_nome.getText());
+       p.setSexo(sexo);
+       p.setIdioma(cmb_idioma.getSelectedItem().toString());
+       PessoaDAO pDAO = new PessoaDAO();
+       pDAO.inserir(p);
+       limparFormulario();
+       
+    }//GEN-LAST:event_btn_cadastrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +220,17 @@ public class FormCadastroPessoa extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btn_cadastrar;
+    private javax.swing.ButtonGroup btn_grp_sexo;
+    private javax.swing.JComboBox<String> cmb_idioma;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lbl_idioma;
+    private javax.swing.JLabel lbl_nome;
+    private javax.swing.JLabel lbl_sexo;
+    private javax.swing.JLabel lbl_titulo;
+    private javax.swing.JRadioButton rdo_feminino;
+    private javax.swing.JRadioButton rdo_masculino;
+    private javax.swing.JTable tbl_pessoas;
+    private javax.swing.JTextField txt_nome;
     // End of variables declaration//GEN-END:variables
 }
